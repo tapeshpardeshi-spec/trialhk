@@ -1,13 +1,20 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
-import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+import { 
+  getFirestore, 
+  collection, 
+  addDoc, 
+  onSnapshot,
+  query,
+  orderBy 
+} from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_AUTH_DOMAIN",
-  projectId: "PASTE_PROJECT_ID",
-  storageBucket: "PASTE_STORAGE_BUCKET",
-  messagingSenderId: "PASTE_MSG_ID",
-  appId: "PASTE_APP_ID"
+  apiKey: "PASTE",
+  authDomain: "PASTE",
+  projectId: "PASTE",
+  storageBucket: "PASTE",
+  messagingSenderId: "PASTE",
+  appId: "PASTE"
 };
 
 const app = initializeApp(firebaseConfig);
@@ -28,26 +35,41 @@ let p = document.getElementById("pin").value;
 
 if(users[u] === p){
 document.getElementById("app").style.display="block";
-load();
+loadData();
 }else{
 alert("Wrong PIN");
 }
 }
 
-async function save(){
+window.save = async function(){
 let val = document.getElementById("entry").value;
+
+if(!val){
+alert("Enter value");
+return;
+}
+
 await addDoc(collection(db,"entries"),{
 text: val,
 time: Date.now()
 });
+
+document.getElementById("entry").value="";
 }
 
-function load(){
-onSnapshot(collection(db,"entries"),snap=>{
+function loadData(){
+
+const q = query(collection(db,"entries"), orderBy("time","desc"));
+
+onSnapshot(q,(snapshot)=>{
 let html="";
-snap.forEach(d=>{
-html += `<li>${d.data().text}</li>`;
+
+snapshot.forEach(doc=>{
+html += `<li>${doc.data().text}</li>`;
 });
+
 document.getElementById("list").innerHTML=html;
+
 });
+
 }
