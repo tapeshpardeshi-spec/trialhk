@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HK Manager</title>
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+
+<h2>HK Manager Login</h2>
+
+<select id="user">
+<option>Admin</option>
+<option>Tapesh</option>
+<option>Raj</option>
+<option>Amit</option>
+<option>Pooja</option>
+<option>Kiran</option>
+</select>
+
+<input type="password" id="pin" placeholder="Enter PIN">
+<button onclick="login()">Login</button>
+
+<div id="app" style="display:none">
+<h3>Shared Entry</h3>
+<input id="entry" placeholder="Enter Data">
+<button onclick="save()">Save</button>
+
+<ul id="list"></ul>
+</div>
+
+<script type="module" src="app.js"></script>
+
+</body>
+</html>
